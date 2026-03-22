@@ -1,15 +1,48 @@
 :root {
-  --block-1: hsl(3, 63%, 88%);
-  --block-2: hsl(3, 63%, 82%);
-  --block-3: hsl(3, 63%, 75%);
-  --block-4: hsl(3, 63%, 67%);
-  --block-5: hsl(3, 63%, 58%);
+  /* Coral availability heatmap (light → saturated) */
+  --block-1: hsl(3, 65%, 85%);
+  --block-2: hsl(3, 65%, 74%);
+  --block-3: hsl(3, 65%, 63%);
+  --block-4: hsl(3, 65%, 51%);
+  --block-5: hsl(3, 65%, 38%);
 
-  --block-selected-border: hsl(3, 20%, 60%);
+  /* Deep Sea (dark mode default) */
+  --block-border: #2a5f75;
+  --block-selected-border: #E07F79; /* Coral */
 
-  /* TODO: add colour tokens for surfaces, borders, text, and accent */
-  /* TODO: add a block-0 token for empty/unselected block background */
+  --bg: #12303e;
+  --surface: #1B4353;    /* Deep Ocean */
+  --surface-alt: #1f4e62;
+  --border: #2a6078;
+  --text-primary: #F0F4F5; /* Mist */
+  --text-secondary: #8ab8c8;
+  --shadow: rgba(0, 0, 0, 0.4);
 }
 
-/* TODO: global reset — zero out margins/padding, set box-sizing */
-/* TODO: base body styles — font, colour, background */
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Beach House (light mode) */
+    --block-border: #d9c8b0;
+    --block-selected-border: #E07F79; /* Coral */
+
+    --bg: #F0F4F5;    /* Mist */
+    --surface: #ffffff;
+    --surface-alt: #EAD7BB; /* Sand */
+    --border: #d8e2e6;
+    --text-primary: #1B4353; /* Deep Ocean */
+    --text-secondary: #5a7a8a;
+    --shadow: rgba(27, 67, 83, 0.1);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: sans-serif;
+}

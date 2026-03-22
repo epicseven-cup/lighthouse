@@ -1,36 +1,18 @@
 <script lang="ts">
-	// import { CalendarDateTime, CalendarDate } from '@internationalized/date'
-	// let {
-	// 	blockTime,
-	// 	displayDate,
-	// 	startTime = new CalendarDateTime(displayDate.year, displayDate.month, displayDate.day, 0, 0),
-	// 	endTime = new CalendarDateTime(displayDate.year, displayDate.month, displayDate.day, 11, 59),
-	// }: {
-	// 	blockTime: 15 | 30 | 60,
-	// 	displayDate: CalendarDate,
-	// 	startTime: CalendarDateTime,
-	// 	endTime: CalendarDateTime,
-	// } = $props()
-
     import Block from "./Block.svelte";
-
-	// const daySize: number = (12 * 60) / blockTime
-
-	// let timeBlocks: CalendarDateTime[] = Array.from({length: daySize}, (_, i) => {
-	// 	return startTime.add({minutes: i * blockTime})
-	// })
-
-	// TODO: accept onDown and onEnter from Grid and pass them to each Block
-	// TODO: style the wrapper div as a vertical column that fills its space evenly
 
 	let {
 		slots,
 		dayIndex,
 		slotCounts,
+		name,
+		hideOthers,
 	}: {
-		slots: Map<string, string[]>,
+		slots: Map<string, Set<string>>,
 		dayIndex: number,
-		slotCounts: number
+		slotCounts: number,
+		name: string,
+		hideOthers: boolean,
 	} = $props()
 
 	const daySlotIds: string[] = Array.from({length: slotCounts}, (_, i) => {
@@ -39,11 +21,17 @@
 </script>
 
 
-<div>
-	{#each daySlotIds ?? [] as id}
-	<Block numberSelected={slots.get(id)?.length ?? 0} blockId={id} ></Block>
+<div class="day">
+	{#each daySlotIds as id}
+	{@const isSelected = slots.get(id)?.has(name) ?? false}
+	<Block blockId={id} numberSelected={hideOthers ? (isSelected ? 1 : 0) : slots.get(id)?.size ?? 0} selected={isSelected}></Block>
 	{/each}
 </div>
 
 <style>
+	.day {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
 </style>

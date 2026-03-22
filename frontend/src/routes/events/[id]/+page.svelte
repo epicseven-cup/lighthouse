@@ -10,31 +10,23 @@
 		<p class="event-subtitle">Click and drag to mark your availability</p>
 	</div>
 
-	<Grid
-		startDate={data.startDate}
-		endDate={data.endDate}
-		startTime={data.startTime}
-		endTime={data.endTime}
-		blockSize={data.blockSize}
-		serverSlots={data.slots}
-	/>
+	<Grid name={data.userName} />
 </div>
 
 <style>
 	.event-page {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
+		gap: 10px;
 	}
 
 	.event-title {
-		font-size: 1.75rem;
+		font-size: 1.2rem;
 		font-weight: 700;
-		letter-spacing: -0.03em;
 	}
 
 	.event-subtitle {
-		font-size: 0.875rem;
-		color: #888;
+		font-size: 0.8rem;
+		color: var(--text-secondary);
 	}
 </style>
