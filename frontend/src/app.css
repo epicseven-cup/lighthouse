@@ -1,0 +1,15 @@
+:root {
+  --block-1: hsl(3, 63%, 88%);
+  --block-2: hsl(3, 63%, 82%);
+  --block-3: hsl(3, 63%, 75%);
+  --block-4: hsl(3, 63%, 67%);
+  --block-5: hsl(3, 63%, 58%);
+
+  --block-selected-border: hsl(3, 20%, 60%);
+
+  /* TODO: add colour tokens for surfaces, borders, text, and accent */
+  /* TODO: add a block-0 token for empty/unselected block background */
+}
+
+/* TODO: global reset — zero out margins/padding, set box-sizing */
+/* TODO: base body styles — font, colour, background */
